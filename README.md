@@ -112,6 +112,18 @@ Previous manual verification included:
 
 Final manual regression testing, Lighthouse scores and additional screen widths still require verification.
 
+### Lighthouse Results
+
+Mobile audit on localhost in Chrome Incognito:
+
+- Performance: 80/100
+- Accessibility: 96/100
+- Best Practices: 100/100
+- SEO: 92/100
+
+The hero image was optimized from 6 MB to 695 KB.
+Performance improved from 71 to 80.
+
 ## GitHub and Continuous Integration
 
 Repository: https://github.com/zhaniya077/seoul-table
