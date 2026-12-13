@@ -1,28 +1,32 @@
-import {validDish} from "../utils/menu"
+import { validDish } from "../utils/menu"
 import { useState } from "react"
+
 function AddProductForm({ onAddProduct }) {
   const [name, setName] = useState('')
   const [category, setCategory] = useState('Rice & Mains')
   const [price, setPrice] = useState('')
   const [description, setDescription] = useState('')
-
   const [success, setSuccess] = useState(false)
-  const valid = validDish(name,price,description)
+
+  const valid =
+    validDish(name.trim(), price, description.trim()) &&
+    Number.isFinite(Number(price)) &&
+    Number(price) > 0
+
   const handleSubmit = (event) => {
     event.preventDefault()
 
     if (!valid) {
-      alert('Please fill in all fields.')
       return
     }
 
     const newProduct = {
       id: Date.now(),
-      name: name,
+      name: name.trim(),
       category: category,
       price: Number(price),
-      description: description,
-      fullDescription: description,
+      description: description.trim(),
+      fullDescription: description.trim(),
       additionalInfo: 'Added by the user.',
       image: '/images/bibimbap.jpg',
     }
@@ -44,15 +48,19 @@ function AddProductForm({ onAddProduct }) {
       <form
         className="add-product-form"
         onSubmit={handleSubmit}
+        onChange={() => setSuccess(false)}
       >
         <input
           type="text"
-          aria-label="Dish name" placeholder="Dish name"
+          aria-label="Dish name"
+          placeholder="Dish name"
+          required
           value={name}
           onChange={(event) => setName(event.target.value)}
         />
 
-        <select aria-label="Dish category"
+        <select
+          aria-label="Dish category"
           value={category}
           onChange={(event) => setCategory(event.target.value)}
         >
@@ -65,19 +73,32 @@ function AddProductForm({ onAddProduct }) {
 
         <input
           type="number"
-          aria-label="Price" placeholder="Price"
+          aria-label="Price"
+          placeholder="Price"
+          min="0.01"
+          step="any"
+          required
           value={price}
           onChange={(event) => setPrice(event.target.value)}
         />
 
         <input
           type="text"
-          aria-label="Description" placeholder="Description"
+          aria-label="Description"
+          placeholder="Description"
+          required
           value={description}
           onChange={(event) => setDescription(event.target.value)}
         />
 
-        <p role="status">{success ? "Dish added successfully" : !valid ? "Enter a name, positive price and description." : "Ready to add"}</p>
+        <p role="status" aria-live="polite">
+          {success
+            ? "Dish added successfully"
+            : !valid
+            ? "Enter a name, positive price and description."
+            : "Ready to add"}
+        </p>
+
         <button type="submit" disabled={!valid}>
           Add Dish
         </button>
@@ -85,4 +106,5 @@ function AddProductForm({ onAddProduct }) {
     </div>
   )
 }
+
 export default AddProductForm
