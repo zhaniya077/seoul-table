@@ -1,4 +1,5 @@
-import {cartTotal} from "../utils/menu"
+import { cartTotal } from "../utils/menu"
+
 function ShoppingCart({
   cart,
   onClose,
@@ -11,15 +12,26 @@ function ShoppingCart({
 
   return (
     <div className="cart-overlay">
-      <div className="shopping-cart">
-        <button className="close-button" onClick={onClose}>
+      <div
+        className="shopping-cart"
+        role="dialog"
+        aria-labelledby="cart-title"
+      >
+        <button
+          type="button"
+          className="close-button"
+          aria-label="Close shopping cart"
+          onClick={onClose}
+        >
           ×
         </button>
 
-        <h2>Shopping Cart</h2>
+        <h2 id="cart-title">Shopping Cart</h2>
 
         {cart.length === 0 ? (
-          <p className="empty-cart">Your cart is empty.</p>
+          <p className="empty-cart" role="status">
+            Your cart is empty.
+          </p>
         ) : (
           <>
             <div className="cart-items">
@@ -30,24 +42,34 @@ function ShoppingCart({
                   <div className="cart-item-info">
                     <h3>{item.name}</h3>
 
-                    <p>
-                      {item.price.toLocaleString()} ₸
-                    </p>
+                    <p>{item.price.toLocaleString()} ₸</p>
 
                     <div className="quantity-controls">
-                      <button onClick={() => onDecrease(item.id)}>
+                      <button
+                        type="button"
+                        aria-label={`Decrease quantity of ${item.name}`}
+                        onClick={() => onDecrease(item.id)}
+                      >
                         −
                       </button>
 
-                      <span>{item.quantity}</span>
+                      <span aria-live="polite">
+                        {item.quantity}
+                      </span>
 
-                      <button onClick={() => onIncrease(item.id)}>
+                      <button
+                        type="button"
+                        aria-label={`Increase quantity of ${item.name}`}
+                        onClick={() => onIncrease(item.id)}
+                      >
                         +
                       </button>
                     </div>
 
                     <button
+                      type="button"
                       className="remove-button"
+                      aria-label={`Remove ${item.name}`}
                       onClick={() => onRemove(item.id)}
                     >
                       Remove
@@ -58,11 +80,12 @@ function ShoppingCart({
             </div>
 
             <div className="cart-total">
-              <h3>
+              <h3 aria-live="polite">
                 Total: {totalPrice.toLocaleString()} ₸
               </h3>
 
               <button
+                type="button"
                 className="checkout-button"
                 onClick={onCheckout}
               >
@@ -75,4 +98,5 @@ function ShoppingCart({
     </div>
   )
 }
+
 export default ShoppingCart
