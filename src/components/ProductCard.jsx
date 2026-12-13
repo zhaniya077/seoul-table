@@ -1,5 +1,6 @@
 import { memo } from "react"
 import { useShop } from "../context/ShopContext"
+
 function ProductCard({
   product,
   onViewDetails,
@@ -7,10 +8,16 @@ function ProductCard({
   onBuyNow,
 }) {
   const { favorites, toggleFavorite } = useShop()
+  const isFavorite = favorites.includes(product.id)
+
   return (
     <div className="product-card">
       <div className="product-image">
-        <img src={product.image} alt={product.name} loading="lazy" />
+        <img
+          src={product.image}
+          alt={product.name}
+          loading="lazy"
+        />
       </div>
 
       <p className="category">{product.category}</p>
@@ -26,20 +33,36 @@ function ProductCard({
       </p>
 
       <div className="card-buttons">
-<button aria-pressed={favorites.includes(product.id)} onClick={() => toggleFavorite(product.id)}>{favorites.includes(product.id) ? "Remove favorite" : "Add favorite"}</button>
-        <button onClick={() => onViewDetails(product)}>
+        <button
+          type="button"
+          aria-pressed={isFavorite}
+          aria-label={`Favorite: ${product.name}`}
+          onClick={() => toggleFavorite(product.id)}
+        >
+          {isFavorite ? "Remove favorite" : "Add favorite"}
+        </button>
+
+        <button
+          type="button"
+          aria-label={`View Details: ${product.name}`}
+          onClick={() => onViewDetails(product)}
+        >
           View Details
         </button>
 
         <button
+          type="button"
           className="cart-button"
+          aria-label={`Add to Cart: ${product.name}`}
           onClick={() => onAddToCart(product)}
         >
           Add to Cart
         </button>
 
         <button
+          type="button"
           className="buy-button"
+          aria-label={`Order Now: ${product.name}`}
           onClick={() => onBuyNow(product)}
         >
           Order Now
@@ -48,4 +71,5 @@ function ProductCard({
     </div>
   )
 }
+
 export default memo(ProductCard)
