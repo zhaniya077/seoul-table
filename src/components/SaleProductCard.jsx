@@ -1,5 +1,6 @@
-import {discountPrice} from "../utils/menu"
+import { discountPrice } from "../utils/menu"
 import { useState, useEffect } from "react"
+
 function SaleProductCard({ product, onAddToCart }) {
   const [timeLeft, setTimeLeft] = useState(() => {
     const savedEnd = localStorage.getItem(
@@ -46,7 +47,7 @@ function SaleProductCard({ product, onAddToCart }) {
 
   const newPrice = expired
     ? product.oldPrice
-    : discountPrice(product.oldPrice,product.discount)
+    : discountPrice(product.oldPrice, product.discount)
 
   const formatTime = (number) =>
     String(number).padStart(2, '0')
@@ -58,7 +59,9 @@ function SaleProductCard({ product, onAddToCart }) {
       <h3>{product.name}</h3>
 
       {expired ? (
-        <p className="sale-expired">Sale Expired</p>
+        <p className="sale-expired" role="status">
+          Sale Expired
+        </p>
       ) : (
         <>
           <p className="sale-discount">
@@ -73,7 +76,11 @@ function SaleProductCard({ product, onAddToCart }) {
             {newPrice.toLocaleString()} ₸
           </p>
 
-          <div className="sale-timer">
+          <div
+            className="sale-timer"
+            role="timer"
+            aria-label="Time remaining until sale ends"
+          >
             <span>{formatTime(days)}d</span>
             <span>{formatTime(hours)}h</span>
             <span>{formatTime(minutes)}m</span>
@@ -89,6 +96,8 @@ function SaleProductCard({ product, onAddToCart }) {
       )}
 
       <button
+        type="button"
+        aria-label={`Add to Cart: ${product.name}`}
         onClick={() =>
           onAddToCart({
             ...product,
@@ -102,4 +111,5 @@ function SaleProductCard({ product, onAddToCart }) {
     </div>
   )
 }
+
 export default SaleProductCard
