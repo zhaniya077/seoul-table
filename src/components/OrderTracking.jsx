@@ -9,9 +9,9 @@ function OrderTracking() {
   const [searched, setSearched] = useState(false)
 
   const selectedOrder = orders.find(
-    order => order.orderId === selectedId
-  )
-
+  order => order.orderId.toLowerCase() === selectedId.toLowerCase()
+)
+  
   const statuses = ['Processing', 'Shipped', 'Delivered']
 
   useEffect(() => {
@@ -60,7 +60,10 @@ function OrderTracking() {
       <form className="tracking-search" onSubmit={handleSearch}>
         <input
           type="text"
-          aria-label="Order ID" placeholder="Enter your Order ID"
+          required
+          autoComplete="off"
+          aria-label="Order ID"
+          placeholder="Enter your Order ID"
           value={searchId}
           onChange={e => setSearchId(e.target.value)}
         />
@@ -69,7 +72,7 @@ function OrderTracking() {
       </form>
 
       {searched && !selectedOrder && (
-        <p className="tracking-error">Order not found</p>
+       <p className="tracking-error" role="alert">Order not found</p>
       )}
 
       {selectedOrder && (
@@ -83,7 +86,7 @@ function OrderTracking() {
             {new Date(selectedOrder.date).toLocaleString()}
           </p>
 
-          <p>Status: {selectedOrder.status}</p>
+          <p aria-live="polite">Status: {selectedOrder.status}</p>
 
           <h3>Dishes</h3>
 

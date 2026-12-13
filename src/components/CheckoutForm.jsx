@@ -20,10 +20,15 @@ function CheckoutForm({ cart, onPlaceOrder, onClearCart, onGoHome }) {
   const handleChange = (event) => {
     const { name, value } = event.target
 
-    setForm({
-      ...form,
-      [name]: value,
-  })
+    setForm((prev) => ({
+  ...prev,
+  [name]: value,
+}))
+
+setErrors((prev) => ({
+  ...prev,
+  [name]: undefined,
+}))
 }
 
 const validateForm = () => {
@@ -157,6 +162,9 @@ return (
   <div className="checkout-page">
     <h2>Order Checkout</h2>
     <p>Complete your order information</p>
+<p role="note">
+  Demo checkout only. Do not enter real card details.
+</p>
 
     <form className="checkout-form" onSubmit={handleSubmit}>
 
@@ -172,7 +180,7 @@ return (
       />
 
       {errors.fullName && (
-        <p className="error-message">{errors.fullName}</p>
+        <p className="error-message" role="alert" >{errors.fullName}</p>
       )}
 
       <label htmlFor="CheckoutForm-Email">Email</label>
@@ -185,7 +193,7 @@ return (
       />
 
       {errors.email && (
-        <p className="error-message">{errors.email}</p>
+        <p className="error-message" role="alert" >{errors.email}</p>
       )}
 
       <label htmlFor="CheckoutForm-PhoneNumber">Phone Number</label>
@@ -198,7 +206,7 @@ return (
       />
 
       {errors.phone && (
-        <p className="error-message">{errors.phone}</p>
+        <p className="error-message" role="alert" >{errors.phone}</p>
       )}
 
       <h3>Delivery Information</h3>
@@ -213,7 +221,7 @@ return (
       />
 
       {errors.address && (
-        <p className="error-message">{errors.address}</p>
+        <p className="error-message" role="alert">{errors.address}</p>
       )}
 
       <label htmlFor="CheckoutForm-City">City</label>
@@ -226,7 +234,7 @@ return (
       />
 
       {errors.city && (
-        <p className="error-message">{errors.city}</p>
+        <p className="error-message" role="alert" >{errors.city}</p>
       )}
 
       <h3>Payment Method</h3>
@@ -265,7 +273,7 @@ return (
           />
 
           {errors.cardHolder && (
-            <p className="error-message">{errors.cardHolder}</p>
+            <p className="error-message" role="alert">{errors.cardHolder}</p>
           )}
 
           <label htmlFor="CheckoutForm-CardNumber">Card Number</label>
@@ -278,7 +286,7 @@ return (
           />
 
           {errors.cardNumber && (
-            <p className="error-message">{errors.cardNumber}</p>
+            <p className="error-message" role="alert">{errors.cardNumber}</p>
           )}
 
           <label htmlFor="CheckoutForm-ExpiryDate">Expiry Date</label>
@@ -291,7 +299,7 @@ return (
           />
 
           {errors.expiryDate && (
-            <p className="error-message">{errors.expiryDate}</p>
+            <p className="error-message" role="alert">{errors.expiryDate}</p>
           )}
 
           <label htmlFor="CheckoutForm-CVV">CVV</label>
@@ -304,7 +312,7 @@ return (
           />
 
           {errors.cvv && (
-            <p className="error-message">{errors.cvv}</p>
+            <p className="error-message" role="alert">{errors.cvv}</p>
           )}
 
         </div>
