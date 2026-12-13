@@ -1,0 +1,1 @@
+export default function DataState({loading,error,retry,empty,children}){if(loading)return <p role="status">Loading dishes…</p>;if(error)return <div role="alert">{error}<button onClick={retry}>Retry</button></div>;if(empty)return <p>No dishes available.</p>;return typeof children === "function" ? children() : children}
