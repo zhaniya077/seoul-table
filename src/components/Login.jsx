@@ -1,4 +1,5 @@
 import { useState } from "react"
+
 function Login({
   registeredUser,
   onLogin,
@@ -13,14 +14,14 @@ function Login({
   const handleSubmit = (event) => {
     event.preventDefault()
 
-    if (!email || !password) {
+    if (!email.trim() || !password) {
       setError('Please enter your email and password.')
       return
     }
 
     if (
       !registeredUser ||
-      email !== registeredUser.email ||
+      email.trim().toLowerCase() !== registeredUser.email.trim().toLowerCase() ||
       password !== registeredUser.password
     ) {
       setError('Incorrect email or password.')
@@ -49,20 +50,37 @@ function Login({
 
         <form onSubmit={handleSubmit}>
 
-          <label htmlFor="Login-EmailAddress">Email Address</label>
-          <input id="Login-EmailAddress"
+          <label htmlFor="Login-EmailAddress">
+            Email Address
+          </label>
+
+          <input
+            id="Login-EmailAddress"
             type="email"
+            autoComplete="email"
+            required
             value={email}
-            onChange={(event) => setEmail(event.target.value)}
+            onChange={(event) => {
+              setEmail(event.target.value)
+              setError('')
+            }}
             placeholder="Enter your email"
           />
 
-          <label htmlFor="Login-Password">Password</label>
+          <label htmlFor="Login-Password">
+            Password
+          </label>
 
-          <input id="Login-Password"
+          <input
+            id="Login-Password"
             type={showPassword ? 'text' : 'password'}
+            autoComplete="current-password"
+            required
             value={password}
-            onChange={(event) => setPassword(event.target.value)}
+            onChange={(event) => {
+              setPassword(event.target.value)
+              setError('')
+            }}
             placeholder="Enter your password"
           />
 
@@ -78,7 +96,7 @@ function Login({
           </label>
 
           {error && (
-            <p className="auth-error">
+            <p className="auth-error" role="alert">
               {error}
             </p>
           )}
@@ -107,4 +125,5 @@ function Login({
     </section>
   )
 }
+
 export default Login
