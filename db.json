@@ -1,0 +1,174 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Bibimbap",
+      "category": "Rice & Mains",
+      "price": 3500,
+      "description": "Rice with vegetables, egg and gochujang.",
+      "fullDescription": "Mixed rice with seasoned vegetables, a fried egg and spicy Korean chili paste.",
+      "additionalInfo": "Contains egg and sesame.",
+      "image": "/images/bibimbap.jpg"
+    },
+    {
+      "id": 2,
+      "name": "Tteokbokki",
+      "category": "Street Food",
+      "price": 2800,
+      "description": "Chewy rice cakes in a spicy sauce.",
+      "fullDescription": "Korean rice cakes simmered in sweet and spicy gochujang sauce.",
+      "additionalInfo": "Spicy; contains soy.",
+      "image": "/images/tteokbokki.jpg"
+    },
+    {
+      "id": 3,
+      "name": "Korean Fried Chicken",
+      "category": "Rice & Mains",
+      "price": 4500,
+      "description": "Crispy chicken with Korean chili glaze.",
+      "fullDescription": "Crunchy fried chicken tossed in a sweet and spicy Korean glaze.",
+      "additionalInfo": "Contains wheat and soy.",
+      "image": "/images/chicken.jpg"
+    },
+    {
+      "id": 4,
+      "name": "Kimchi Jjigae",
+      "category": "Soups & Noodles",
+      "price": 3200,
+      "description": "Hot kimchi stew with tofu.",
+      "fullDescription": "A warming stew with fermented kimchi, tofu and vegetables.",
+      "additionalInfo": "Spicy; contains soy.",
+      "image": "/images/kimchi-jjigae.jpg"
+    },
+    {
+      "id": 5,
+      "name": "Ramyeon",
+      "category": "Soups & Noodles",
+      "price": 2600,
+      "description": "Korean noodles with egg and scallions.",
+      "fullDescription": "Springy noodles in a rich spicy broth with egg and scallions.",
+      "additionalInfo": "Contains wheat and egg.",
+      "image": "/images/ramyeon.jpg"
+    },
+    {
+      "id": 6,
+      "name": "Kimbap",
+      "category": "Street Food",
+      "price": 2400,
+      "description": "Seaweed rice rolls with vegetables.",
+      "fullDescription": "Sliced seaweed rolls filled with rice, vegetables and egg.",
+      "additionalInfo": "Contains egg and sesame.",
+      "image": "/images/kimbap.jpg"
+    },
+    {
+      "id": 7,
+      "name": "Bulgogi",
+      "category": "Rice & Mains",
+      "price": 4200,
+      "description": "Marinated grilled beef.",
+      "fullDescription": "Thinly sliced beef marinated in a sweet soy sauce and grilled.",
+      "additionalInfo": "Contains soy and sesame.",
+      "image": "/images/bulgogi.jpg"
+    },
+    {
+      "id": 8,
+      "name": "Kimchi",
+      "category": "Sides",
+      "price": 1200,
+      "description": "Traditional fermented spicy cabbage.",
+      "fullDescription": "Tangy napa cabbage fermented with Korean chili seasoning.",
+      "additionalInfo": "Spicy side dish.",
+      "image": "/images/kimchi.jpg"
+    },
+    {
+      "id": 9,
+      "name": "Mandu",
+      "category": "Street Food",
+      "price": 2500,
+      "description": "Korean dumplings with savory filling.",
+      "fullDescription": "Pan-fried dumplings filled with vegetables and meat.",
+      "additionalInfo": "Contains wheat and soy.",
+      "image": "/images/mandu.jpg"
+    },
+    {
+      "id": 10,
+      "name": "Japchae",
+      "category": "Soups & Noodles",
+      "price": 3300,
+      "description": "Glass noodles with vegetables.",
+      "fullDescription": "Sweet potato glass noodles stir-fried with vegetables and sesame.",
+      "additionalInfo": "Contains soy and sesame.",
+      "image": "/images/japchae.jpg"
+    },
+    {
+      "id": 11,
+      "name": "Hotteok",
+      "category": "Desserts & Drinks",
+      "price": 1800,
+      "description": "Sweet Korean filled pancake.",
+      "fullDescription": "Golden pancake filled with cinnamon and brown sugar.",
+      "additionalInfo": "Contains wheat.",
+      "image": "/images/hotteok.jpg"
+    },
+    {
+      "id": 12,
+      "name": "Yuja Tea",
+      "category": "Desserts & Drinks",
+      "price": 1500,
+      "description": "Warm Korean citron tea.",
+      "fullDescription": "A fragrant sweet and tangy citron drink.",
+      "additionalInfo": "Served hot.",
+      "image": "/images/yuja-tea.jpg"
+    }
+  ],
+  "sales": [
+    {
+      "id": 101,
+      "name": "Bibimbap",
+      "image": "/images/bibimbap.jpg",
+      "oldPrice": 3500,
+      "discount": 20,
+      "duration": 172800
+    },
+    {
+      "id": 102,
+      "name": "Tteokbokki",
+      "image": "/images/tteokbokki.jpg",
+      "oldPrice": 2800,
+      "discount": 15,
+      "duration": 86400
+    },
+    {
+      "id": 103,
+      "name": "Korean Fried Chicken",
+      "image": "/images/chicken.jpg",
+      "oldPrice": 4500,
+      "discount": 25,
+      "duration": 259200
+    },
+    {
+      "id": 104,
+      "name": "Ramyeon",
+      "image": "/images/ramyeon.jpg",
+      "oldPrice": 2600,
+      "discount": 30,
+      "duration": 43200
+    },
+    {
+      "id": 105,
+      "name": "Kimbap",
+      "image": "/images/kimbap.jpg",
+      "oldPrice": 2400,
+      "discount": 10,
+      "duration": 172800
+    },
+    {
+      "id": 106,
+      "name": "Japchae",
+      "image": "/images/japchae.jpg",
+      "oldPrice": 3300,
+      "discount": 35,
+      "duration": 21600
+    }
+  ]
+}
