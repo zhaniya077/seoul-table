@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom"
+
 function Header({
   cartCount,
   onOpenCart,
@@ -14,12 +15,15 @@ function Header({
     <header className="header">
       <h1>SEOUL TABLE</h1>
 
-      <nav>
+      <nav aria-label="Main navigation">
         <Link to="/">Home</Link>
-        <Link to="/menu">Menu</Link><Link to="/favorites">Favorites</Link>
+        <Link to="/menu">Menu</Link>
+        <Link to="/favorites">Favorites</Link>
         <Link to="/about">About</Link>
         <Link to="/contact">Contact</Link>
+
         <button
+          type="button"
           className="login-nav-button"
           onClick={onOpenTracking}
         >
@@ -33,6 +37,7 @@ function Header({
             </span>
 
             <button
+              type="button"
               className="login-nav-button"
               onClick={onLogout}
             >
@@ -42,6 +47,7 @@ function Header({
         ) : (
           <>
             <button
+              type="button"
               className="login-nav-button"
               onClick={onLogin}
             >
@@ -49,6 +55,7 @@ function Header({
             </button>
 
             <button
+              type="button"
               className="register-nav-button"
               onClick={onRegister}
             >
@@ -57,13 +64,21 @@ function Header({
           </>
         )}
 
-        <button className="theme-button" onClick={onToggleTheme}>
-          {theme === 'light' ? '🌙 Dark' : '☀️ Light'}
+        <button
+          type="button"
+          className="theme-button"
+          onClick={onToggleTheme}
+          aria-label="Dark mode"
+          aria-pressed={theme === "dark"}
+        >
+          {theme === "light" ? "🌙 Dark" : "☀️ Light"}
         </button>
 
         <button
+          type="button"
           className="cart-nav-button"
           onClick={onOpenCart}
+          aria-label={`Cart (${cartCount} items)`}
         >
           Cart ({cartCount})
         </button>
@@ -71,4 +86,5 @@ function Header({
     </header>
   )
 }
+
 export default Header
