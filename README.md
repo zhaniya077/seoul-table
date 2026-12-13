@@ -14,7 +14,24 @@ Install Node.js 22 LTS. Open this folder in VS Code and run `npm install`, then 
 Reusable components in src/components; ShopContext shares theme, user and favorites; local state handles search, cart and forms. useFetch loads two API resources with abort cleanup and retry. useLocalStorage persists theme, user profile and favorites. DataState supports render props to gate catalog rendering. Optimizations: debounced search, memoized filtered/sorted arrays, memoized ProductCard and stable callbacks. Original sale timers and order tracking remain local simulations.
 
 ## Verification and limitations
-Eight tests are supplied (3 unit, 3 component, 2 interaction). Dependency installation was blocked by network access in the preparation environment; tests, build, lint, responsive checks and Lighthouse must be run locally. No scores are claimed. Check keyboard Tab/Shift+Tab/Enter/Space, 360/768/1280 widths and Lighthouse accessibility. Registration is an in-memory demo; the signed-in profile persists locally. Orders are stored on the browser, not a secure server.
+
+The project was verified locally using Vitest,
+ESLint and Vite production build.
+
+- All 8 automated tests passed.
+- ESLint completed without errors.
+- Production build completed successfully.
+- API loading, error and retry states were checked.
+- Responsive layout was checked at 400px width.
+- Basic keyboard navigation was verified.
+- Cart items persist after page refresh.
+
+Lighthouse scores and additional screen widths
+still require verification.
+
+Authentication, payments and delivery tracking
+are educational simulations. Orders are stored
+locally in the browser.
 
 ## Team and attribution
 Fill in actual student names, F1–F12 responsibilities, screenshots and real GitHub PR/commit evidence before submission. Original Beauty Store / Seoul Table coursework adapted with AI assistance (ChatGPT); review and understand the generated changes before defense. Libraries: React, React Router, Vite, Vitest, React Testing Library, user-event, ESLint. Original supplied food photos retained; add their actual source credits before submission.
